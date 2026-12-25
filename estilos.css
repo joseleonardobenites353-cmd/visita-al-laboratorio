@@ -1,0 +1,433 @@
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #faf8f8;
+    line-height: 1.7;
+
+
+    background: linear-gradient(
+        135deg,
+        #080b42,
+        #211078,
+        #5516a8,
+        #087acb
+    );
+
+
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+
+
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+
+.encabezado {
+    text-align: center;
+    padding: 65px 20px;
+
+
+    background: linear-gradient(
+        120deg,
+        #071b69,
+        #5420a5,
+        #087acb
+    );
+
+
+    border-bottom: 4px solid #00eaff;
+    box-shadow: 0 5px 25px #00000050;
+}
+
+
+.encabezado h1 {
+    font-size: 2.6rem;
+    color: #fdfbfb;
+
+
+    text-shadow:
+        0 0 10px #00d9ff,
+        0 0 25px #008cff;
+
+
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+
+.encabezado p {
+    color: #c9f7ff;
+    font-size: 1.15rem;
+}
+
+
+
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+
+main {
+    width: 92%;
+    max-width: 1050px;
+    margin: 45px auto;
+}
+
+
+
+
+/* =================================
+   TARJETAS
+================================= */
+
+
+.tarjeta {
+    background: rgba(243, 245, 246, 0.96);
+    color: #26344f;
+
+
+    padding: 35px;
+    margin-bottom: 35px;
+
+
+    border-radius: 20px;
+
+
+    border: 2px solid #a98bff;
+
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.25);
+
+
+    transition: 0.3s ease;
+}
+
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+
+
+    box-shadow:
+        0 12px 30px #00d9ff55;
+}
+
+
+
+
+/* =================================
+   TÍTULOS
+================================= */
+
+
+.tarjeta h2 {
+    font-size: 1.9rem;
+
+
+    color: #5620a5;
+
+
+    margin-bottom: 18px;
+
+
+    border-left: 6px solid #00bfff;
+
+
+    padding-left: 15px;
+
+
+    text-shadow: 1px 1px 3px #c8b7ff;
+}
+
+
+.tarjeta h3 {
+    color: #087acb;
+    margin-bottom: 12px;
+}
+
+
+
+
+/* =================================
+   PÁRRAFOS
+================================= */
+
+
+.tarjeta p {
+    font-size: 1.08rem;
+    margin-bottom: 18px;
+    color: #35445e;
+}
+
+
+
+
+/* =================================
+   IMÁGENES
+================================= */
+
+
+.tarjeta img {
+    display: block;
+
+
+    width: 100%;
+    height: auto;
+
+
+    margin: 25px auto;
+
+
+    border-radius: 15px;
+
+
+    border: 3px solid #8c5bdb;
+
+
+    box-shadow:
+        0 5px 18px #5420a544;
+}
+
+
+
+
+/* =================================
+   AUDIO
+================================= */
+
+
+.audio audio {
+    display: block;
+
+
+    width: 100%;
+    max-width: 550px;
+
+
+    margin: 25px auto;
+}
+
+
+
+
+/* =================================
+   VIDEO
+================================= */
+
+
+.video video {
+    display: block;
+
+
+    width: 100%;
+    height: auto;
+
+
+    margin: 25px auto;
+
+
+    border-radius: 15px;
+
+
+    border: 3px solid #7540c9;
+
+
+    background: #10102b;
+}
+
+
+
+
+/* =================================
+   LISTA DE INSTRUCCIONES
+================================= */
+
+
+.instrucciones ol {
+    padding-left: 30px;
+}
+
+
+.instrucciones li {
+    margin: 12px 0;
+    padding: 10px;
+
+
+    background: #eeeaff;
+
+
+    border-left: 4px solid #8b36e8;
+
+
+    border-radius: 7px;
+
+
+    color: #384d77;
+}
+
+
+
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+
+footer {
+    text-align: center;
+
+
+    padding: 35px 20px;
+
+
+    background: linear-gradient(
+        120deg,
+        #080b42,
+        #351078,
+        #102b69
+    );
+
+
+    border-top: 4px solid #00eaff;
+
+
+    box-shadow: 0 -5px 20px #00000040;
+}
+
+
+footer h3 {
+    color: #00eaff;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+
+footer p {
+    color: #dedbff;
+    margin: 5px;
+}
+
+
+
+
+/* =================================
+   ACCESIBILIDAD
+================================= */
+
+
+:focus-visible {
+    outline: 4px solid #00eaff;
+    outline-offset: 5px;
+}
+
+
+
+
+/* =================================
+   ADAPTACIÓN PARA CELULARES
+================================= */
+
+
+@media (max-width: 600px) {
+
+
+    .encabezado {
+        padding: 40px 15px;
+    }
+
+
+    .encabezado h1 {
+        font-size: 1.8rem;
+    }
+
+
+    .tarjeta {
+        padding: 22px;
+    }
+
+
+    .tarjeta h2 {
+        font-size: 1.45rem;
+    }
+
+
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+
+/* DISEÑO DE SUBTÍTULOS */
+
+
+.subtitulos {
+    background: linear-gradient(135deg, #10105c, #7020a5);
+    border: 2px solid #00eaff;
+    border-radius: 12px;
+
+
+    padding: 18px;
+    margin-top: 20px;
+
+
+    text-align: center;
+    min-height: 65px;
+
+
+    box-shadow: 0 0 12px #00cfff55;
+}
+
+
+.subtitulos p {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+.instrucciones-video {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #eaf2f8;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+.instrucciones-video h3 {
+    color: #1a5276;
+}
+
+
+.instrucciones-video p {
+    font-size: 17px;
+    font-weight: bold;
+    color: #333;
+    min-height: 25px;
+}
+
+
+video {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: 0 auto;
+}
+}

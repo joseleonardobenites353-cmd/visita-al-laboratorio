@@ -1,0 +1,335 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Visita al Laboratorio</title>
+
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+
+<body>
+
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+
+        <h1>BIENVENIDOS AL LABORATORIO</h1>
+
+
+        <p>
+            Explora, aprende e innova a través de la tecnología.
+        </p>
+
+
+    </header>
+
+
+    <main>
+
+
+        <!-- PRESENTACIÓN -->
+        <section class="tarjeta presentacion">
+
+
+            <h2>Conoce nuestro laboratorio</h2>
+
+
+            <p>
+               Bienvenidos a nuestra sala de computación donde descubrira herramientas y a descubrir el
+                mundo digita
+
+
+            </p>
+
+
+            <img src="media/fotografia.jpg"
+                 alt="Puesto de trabajo con monitor, teclado y audífonos">
+
+
+        </section>
+
+
+        <!-- AUDIO DE BIENVENIDA -->
+        <section class="tarjeta audio">
+
+
+            <h2>Mensaje de bienvenida</h2>
+
+
+            <p>
+                Escucha nuestro mensaje de bienvenida
+                antes de comenzar el recorrido.
+            </p>
+
+
+            <audio id="audioBienvenida" controls preload="metadata">
+
+
+                <source src="media/saludo.mp3"
+                        type="audio/mpeg">
+
+
+                Tu navegador no admite la reproducción de audio.
+
+
+            </audio>
+
+
+            <!-- SUBTÍTULOS -->
+            <div class="subtitulos">
+
+
+                <p id="textoSubtitulo">
+                    Los subtítulos aparecerán aquí.
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+<!-- VIDEO EXPLICATIVO -->
+<section class="tarjeta video">
+
+
+    <h2>Aprende a crear una carpeta</h2>
+
+
+    <p>
+        Observa el siguiente video y aprende
+        a crear una carpeta en tu computadora.
+    </p>
+
+
+    <video id="videoCarpeta" controls preload="metadata">
+
+
+        <source src="media/demo.mp4" type="video/mp4">
+
+
+        Tu navegador no admite la reproducción de video.
+
+
+    </video>
+
+
+    <!-- INSTRUCCIONES DEBAJO DEL VIDEO -->
+    <div class="subtitulos instrucciones-video">
+
+
+        <h3>Pasos para crear una carpeta</h3>
+
+
+        <p id="textoInstruccion">
+            Las instrucciones aparecerán aquí.
+        </p>
+
+
+    </div>
+
+
+</section>
+
+
+       
+        </section>
+
+
+        <!-- INFORMACIÓN FINAL -->
+        <section class="tarjeta informacion">
+
+
+            <h2>Aprender es innovar</h2>
+
+
+            <p>
+                Nuestro laboratorio es un espacio para
+                fortalecer conocimientos, desarrollar
+                la creatividad y aprender utilizando
+                herramientas tecnológicas.
+            </p>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+
+        <h3>Visita al laboratorio</h3>
+
+
+        <p>Proyecto de Diseño y Desarrollo Web</p>
+
+
+        <p>Aprende, crea e innova con tecnología.</p>
+
+
+    </footer>
+
+
+
+
+    <!-- JAVASCRIPT DE LOS SUBTÍTULOS -->
+    <script>
+
+const audio = document.getElementById("audioBienvenida");
+const subtitulo = document.getElementById("textoSubtitulo");
+
+// Frases del mensaje de bienvenida
+// Tiempos iniciales aproximados
+const frases = [
+    {
+        inicio: 0,
+        fin: 3.5,
+        texto: "Bienvenido al laboratorio de computación uno ."
+    },
+    {
+        inicio: 3.5,
+        fin: 13.5,
+        texto: "Le damos una cordial bienvenida a este espacio de aprendizaje y tecnología, donde aprendemos a desarrollar nuestros conocimientos y habilidades informáticas."
+    },
+    {
+        inicio: 13.5,
+        fin: 19.8,
+        texto: "Los invitamos a aprender, descubrir y utilizar los equipos con responsabilidad y entusiasmo."
+    },
+    {
+        inicio: 19.8,
+        fin: 25.22,
+        texto: "Aprendemos juntos y aprovechamos la tecnología para construir un mejor futuro."
+    }
+];
+
+// Sincronizar subtítulos con el audio
+function actualizarSubtitulos() {
+
+    const tiempo = audio.currentTime;
+
+    const actual = frases.find(frase =>
+        tiempo >= frase.inicio && tiempo < frase.fin
+    );
+
+    subtitulo.textContent = actual ? actual.texto : "";
+}
+
+// Eventos del audio
+audio.addEventListener("timeupdate", actualizarSubtitulos);
+audio.addEventListener("play", actualizarSubtitulos);
+audio.addEventListener("seeked", actualizarSubtitulos);
+audio.addEventListener("pause", actualizarSubtitulos);
+
+audio.addEventListener("ended", () => {
+    subtitulo.textContent = "";
+});
+
+audio.addEventListener("loadedmetadata", () => {
+    subtitulo.textContent = "Los subtítulos aparecerán aquí.";
+});
+
+// SINCRONIZACIÓN DE SUBTÍTULOS DEL VIDEO
+
+const video = document.getElementById("videoCarpeta");
+const textoInstruccion = document.getElementById("textoInstruccion");
+
+const instrucciones = [
+
+    {
+        inicio: 0.8,
+        fin: 2.8,
+        texto: "Paso 1: Para crear una carpeta en el escritorio."
+    },
+
+    {
+        inicio: 2.8,
+        fin: 5.4,
+        texto: "Paso 2: Debemos hacer clic derecho y seleccionar Nuevo."
+    },
+
+    {
+        inicio: 5.5,
+        fin: 8.3,
+        texto: "Paso 3: Seleccionamos la opción Carpeta."
+    },
+
+    {
+        inicio: 8.3,
+        fin: 11.2,
+        texto: "Paso 4: Cuando aparezca la carpeta, debemos asignarle un nombre."
+    },
+
+    {
+        inicio: 11.2,
+        fin: 13.3,
+        texto: "Paso 5: Escribimos el nombre MEDIA."
+    },
+
+    {
+        inicio: 15.3,
+        fin: 16.9,
+        texto: "Paso 6: Presionamos la tecla ENTER."
+    },
+
+    {
+        inicio: 18.8,
+        fin: 20.93,
+        texto: "¡Excelente! Esto sería todo. Has aprendido a crear una carpeta."
+    }
+
+];
+
+// Función para actualizar las instrucciones
+function actualizarInstrucciones() {
+
+    const tiempo = video.currentTime;
+
+    const actual = instrucciones.find(paso =>
+        tiempo >= paso.inicio && tiempo < paso.fin
+    );
+
+    textoInstruccion.textContent =
+        actual ? actual.texto : "";
+}
+
+// Eventos del video
+video.addEventListener("timeupdate", actualizarInstrucciones);
+video.addEventListener("play", actualizarInstrucciones);
+video.addEventListener("seeked", actualizarInstrucciones);
+video.addEventListener("pause", actualizarInstrucciones);
+
+video.addEventListener("ended", () => {
+    textoInstruccion.textContent =
+        "¡Excelente! Has terminado el tutorial.";
+});
+
+video.addEventListener("loadedmetadata", () => {
+    textoInstruccion.textContent =
+        "Las instrucciones aparecerán aquí.";
+});
+        
+
+    </script>
+
+
+</body>
+
+
+</html>
+
+
